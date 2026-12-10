@@ -10,3 +10,24 @@ nav.nv .lgs a{padding:0 8px}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
 .totop:hover,.totop:focus-visible{background:#F2A65A;outline:none}
 @media print{.totop{display:none}}
+/* quick contact */
+.qc{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:61}
+.qc-b{width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid #B8D458;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.13);padding:0;transition:background .2s,border-color .2s}
+.qc-b svg{stroke:#9FBF34;transition:stroke .2s}
+.qc-b:hover,.qc-b:focus-visible{background:#C9E56A;border-color:#C9E56A;outline:none}
+.qc-b:hover svg,.qc-b:focus-visible svg{stroke:#111}
+.qc-b .x{display:none}.qc.open .qc-b .x{display:block}.qc.open .qc-b .m{display:none}
+.qc-m{position:absolute;right:0;bottom:74px;min-width:230px;background:#fff;border:1px solid #111;box-shadow:0 14px 34px rgba(0,0,0,.14);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.qc.open .qc-m{opacity:1;transform:none;pointer-events:auto}
+.qc-m .h{margin:0;padding:12px 16px 9px;font:italic 500 18px/1.2 "Cormorant Garamond",Georgia,serif;color:#444;border-bottom:1px solid #111}
+.qc-m a{display:flex;align-items:center;gap:12px;padding:13px 16px;color:#111;text-decoration:none;font:600 12px/1 "Montserrat",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.qc-m a+a{border-top:1px solid #d9d9d9}
+.qc-m a .ic{width:32px;height:32px;display:grid;place-items:center;background:#C9E56A;border:1px solid #111;transition:background .2s}
+.qc-m a:hover .ic,.qc-m a:focus-visible .ic{background:#F2A65A}.qc-m a:focus-visible{outline:none;background:#fafafa}
+.totop{bottom:calc(90px + env(safe-area-inset-bottom))}
+@media print{.qc{display:none}}
+/* animated orange arrows on buttons */
+@keyframes abm-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.go::after,.cs-more::after,.igb::after{display:inline-block;color:#F2A65A;font-size:17px!important;-webkit-text-stroke:.6px currentColor;animation:abm-nudge 1.6s ease-in-out infinite}
+.igb::after{color:#C25E12}
+@media(prefers-reduced-motion:reduce){.go::after,.cs-more::after,.igb::after{animation:none}}
