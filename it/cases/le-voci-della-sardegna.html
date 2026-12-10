@@ -149,6 +149,7 @@ body{margin:0;background:#f3f3f1;color:var(--ink);font:16px/1.55 "Montserrat",sy
 @media(max-width:860px){.cs-pair{grid-template-columns:minmax(0,1fr)}}
 .cs .cs-v video{background:#111;z-index:1}
 </style>
+<style>.bk{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:12px;background:var(--lime,#C9E56A);border:1px solid #111;font:400 17px/1 "Montserrat",system-ui,sans-serif;transition:background .2s}a:hover .bk,a:focus-visible .bk{background:var(--orange,#F2A65A)}a.go.tb{padding:6px 18px 6px 6px}</style>
 </head>
 <body>
 <main class="band"><div class="svc cs"><div class="sheet">
@@ -209,7 +210,7 @@ p.onclick=()=>step(-1);n.onclick=()=>step(1);t.addEventListener('scroll',upd,{pa
 </script>
 <script>document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);</script>
 <script>
-if(new URLSearchParams(location.search).get('from')==='about')document.querySelectorAll('a.back,a.go').forEach(a=>{if(a.getAttribute('href')==='../#cases'){a.href='../#about';a.textContent='← Torna a Chi sono';}});
+if(new URLSearchParams(location.search).get('from')==='about')document.querySelectorAll('a.back,a.go').forEach(a=>{if(a.getAttribute('href')==='../#cases'){a.href='../#about';a.innerHTML='<span class="bk" aria-hidden="true">←</span>Torna a Chi sono';if(a.classList.contains('go'))a.classList.add('tb');}});
 </script>
 </body>
 </html>
