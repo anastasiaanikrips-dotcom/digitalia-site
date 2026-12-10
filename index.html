@@ -248,6 +248,8 @@ h1.mast{margin:0}
 .ct .hp{position:absolute;left:-9999px}
 .ct .ok{display:none;grid-column:1/-1;border:1px solid var(--ink);padding:14px 16px;font-size:15px}
 .ct .ok:target,.ct .ok.on{display:block}
+.ct label.bad{color:#b3261e}.ct label.bad input,.ct label.bad textarea{border-color:#b3261e;border-bottom-width:2px}.ct .err{display:none;grid-column:1/-1;margin:0;color:#b3261e;font-size:14px}.ct .err.on{display:block}.ct .send .btn:active{transform:translateY(1px)}.ct .send .btn[disabled]{opacity:.6;cursor:wait}
+
 @media(max-width:860px){.ct .grid,.ct form{grid-template-columns:minmax(0,1fr)}.ct .grid{gap:24px}}
 /* cases: flagship case + compact rows */
 #cases{padding-top:0}
@@ -576,7 +578,7 @@ h1.mast{margin:0}
    </ul>
   </div>
   <div>
-   <form action="https://formsubmit.co/info@digitalia.site" method="POST">
+   <form action="https://formsubmit.co/info@digitalia.site" method="POST" novalidate id="cform">
     <input type="hidden" name="_subject" value="New request from digitalia.site">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_next" value="https://digitalia.site/?sent=1#sent">
@@ -587,6 +589,7 @@ h1.mast{margin:0}
     <label>Company<input name="company" autocomplete="organization"></label>
     <label>Service<select name="service"><option>Social Media Management</option><option>Content Production</option><option>Strategy &amp; Consulting</option><option>Partnership in Italy</option><option>Other</option></select></label>
     <label class="full">Message<textarea name="message" required placeholder="Tell us about your business and what you need"></textarea></label>
+    <p class="err" id="cerr" role="alert">Please fill in your name, a valid email and a short message.</p>
     <p class="consent">By sending this form you agree that we use your details only to reply to your request.</p>
     <div class="send"><button class="btn" type="submit">Send request</button><p>Or message us on <a href="https://wa.me/393296057559?text=Hi%21%20I%20would%20like%20to%20talk%20about%20working%20together." target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> for a faster reply.</p></div>
    </form>
@@ -630,5 +633,13 @@ b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true'
 body.querySelector('div').inert=true;});
 </script>
 <script>document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);</script>
+<script>
+(()=>{const f=document.getElementById('cform');if(!f)return;const e=document.getElementById('cerr');
+f.addEventListener('input',ev=>{const l=ev.target.closest('label');if(l&&ev.target.checkValidity())l.classList.remove('bad');});
+f.addEventListener('submit',ev=>{let first=null;f.querySelectorAll('[required]').forEach(i=>{const ok=i.value.trim()!==''&&i.checkValidity();i.closest('label').classList.toggle('bad',!ok);if(!ok&&!first)first=i;});
+if(first){ev.preventDefault();e.classList.add('on');first.focus();return;}
+e.classList.remove('on');const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending…';});
+addEventListener('pageshow',()=>{const b=f.querySelector('button[type=submit]');b.disabled=false;b.textContent=b.dataset.t||b.textContent;});f.querySelector('button[type=submit]').dataset.t=f.querySelector('button[type=submit]').textContent;if(location.search.includes('sent=1'))document.getElementById('sent').classList.add('on');})();
+</script>
 </body>
 </html>
