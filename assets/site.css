@@ -31,3 +31,8 @@ nav.nv .lgs a{padding:0 8px}
 .go::after,.cs-more::after,.igb::after{display:inline-block;color:#F2A65A;font-size:17px!important;-webkit-text-stroke:.6px currentColor;animation:abm-nudge 1.6s ease-in-out infinite}
 .igb::after{color:#C25E12}
 @media(prefers-reduced-motion:reduce){.go::after,.cs-more::after,.igb::after{animation:none}}
+/* minimal back-to-top */
+.totop{background:none;border:0;box-shadow:none;width:44px;height:44px;right:max(24px,calc(env(safe-area-inset-right) + 24px))}
+.totop svg path{stroke:#9FBF34;stroke-width:2.2}
+.totop:hover,.totop:focus-visible{background:none}
+.totop:hover svg path,.totop:focus-visible svg path{stroke:#F2A65A}
