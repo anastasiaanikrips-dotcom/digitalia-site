@@ -337,6 +337,7 @@ h1.mast{margin:0}
 .cs-pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);align-items:start;margin:clamp(20px,2.6vw,28px) 0}
 .cs-pair .cs-desc{margin:0!important}
 @media(max-width:860px){.cs-pair{grid-template-columns:minmax(0,1fr)}}
+.cs .cs-v video{background:#111;z-index:1}
 </style>
 </head>
 <body>
@@ -364,7 +365,7 @@ h1.mast{margin:0}
   <button type="button" class="cs-tog" aria-expanded="false" aria-controls="case1-b"><span class="lb">Open the case</span><span class="ar" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="#111" stroke-width="1.4"><path d="M8 1v15M2 10l6 6 6-6"/></svg></span></button>
   <div class="cs-body" id="case1-b"><div>
    <p class="cs-desc">Strategic communications and brand development since the project’s inception, supporting its evolution into an international fashion event platform with global participants, industry partnerships and high-level institutional connections.</p>
-   <div class="cs-reel"><div class="cs-track" tabindex="0" aria-label="Case videos"><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Fashion films</figcaption></figure><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Runway coverage</figcaption></figure><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Backstage</figcaption></figure></div>
+   <div class="cs-reel"><div class="cs-track" tabindex="0" aria-label="Case videos"><figure><div class="cs-v"><video src="media/olga/advertising.mp4" poster="media/olga/advertising.jpg" controls playsinline preload="none"></video></div><figcaption>Advertising campaigns</figcaption></figure><figure><div class="cs-v"><video src="media/olga/fashion-film.mp4" poster="media/olga/fashion-film.jpg" controls playsinline preload="none"></video></div><figcaption>Fashion films</figcaption></figure><figure><div class="cs-v"><video src="media/olga/runway-interviews.mp4" poster="media/olga/runway-interviews.jpg" controls playsinline preload="none"></video></div><figcaption>Runway coverage &amp; interviews</figcaption></figure><figure><div class="cs-v"><video src="media/olga/backstage.mp4" poster="media/olga/backstage.jpg" controls playsinline preload="none"></video></div><figcaption>Backstage</figcaption></figure></div>
     <div class="cs-nav"><button type="button" class="prev" aria-label="Previous videos">←</button><button type="button" class="next" aria-label="Next videos">→</button></div></div>
    <p class="cs-tags">Brand Strategy · Social Media Marketing · Creative Direction · International Communications · Media Production</p>
    <div class="cs-full"><p>This is the short version. The full case study covers the strategy, our role and every result.</p><a class="cs-more" href="cases/olga-bianchi-fashion-tour.html">Read the full case study</a></div></div></div>
@@ -592,5 +593,6 @@ document.querySelectorAll('.cs-tog').forEach(b=>{const body=document.getElementB
 b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);body.classList.toggle('open',o);b.querySelector('.lb').textContent=o?'Close the case':'Open the case';body.querySelector('div').inert=!o;if(o)dispatchEvent(new Event('resize'));});
 body.querySelector('div').inert=true;});
 </script>
+<script>document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);</script>
 </body>
 </html>
