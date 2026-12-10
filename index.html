@@ -137,8 +137,7 @@ h1.mast{margin:0}
 @media(max-width:600px){.svc .cols{grid-template-columns:minmax(0,1fr)}.svc .cols>div{padding-left:0!important;padding-right:0!important;border-left:0!important}}
 #services{padding-top:0}
 .svc p.tags{margin-top:14px;font:italic 500 17px/1.4 "Cormorant Garamond",Georgia,serif;color:var(--grey)}
-/* ways to work: two-column FAQ in newspaper rules */
-#ways{padding-top:0}
+/* FAQ: two-column in newspaper rules */
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);border-top:3px solid var(--ink);padding-top:7px}
 .faq .col{min-width:0}
 .faq details{border-top:1px solid var(--ink)}
@@ -158,6 +157,65 @@ h1.mast{margin:0}
 .talk p{margin:0;font-size:15px;line-height:1.6;color:#2a2a2a;max-width:52ch}
 .talk .btn{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:15px 28px}
 @media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+/* pricing: packages in newspaper rules */
+#ways,#faq{padding-top:0}
+.pr .lead{font-size:16px;line-height:1.6;color:#2a2a2a;max-width:62ch;margin:-6px 0 clamp(22px,3vw,34px)}
+.pr .part{border-top:3px solid var(--ink);padding-top:7px;margin-top:clamp(28px,4vw,48px)}
+.pr .part:first-of-type{margin-top:0}
+.pr .ph{border-top:1px solid var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:18px 0 20px}
+.pr .ph .num{font:italic 500 clamp(30px,3vw,40px)/1 "Cormorant Garamond",Georgia,serif;grid-row:span 2}
+.pr .ph h3{font:600 13px/1.35 "Montserrat",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.pr .ph p{margin:0;font-size:15px;line-height:1.6;color:#2a2a2a;max-width:70ch}
+.pr .pk{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.pr .pk>article{display:flex;flex-direction:column;padding:22px clamp(14px,1.8vw,24px) 24px}
+.pr .pk>article+article{border-left:1px solid var(--ink)}
+.pr .pk>article:first-child{padding-left:0}.pr .pk>article:last-child{padding-right:0}
+.pr .tier{font:500 11px/1.3 "Montserrat",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 6px}
+.pr h4{font:600 clamp(20px,1.8vw,24px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 14px;letter-spacing:-.005em}
+.pr .price{font:600 clamp(32px,3.2vw,42px)/1 "Playfair Display",Georgia,serif;margin:0 0 16px;letter-spacing:-.01em;white-space:nowrap}
+.pr .price small{font:italic 500 18px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:0;color:var(--grey);margin-left:4px}
+.pr .price .fr{display:block;font:italic 500 18px/1 "Cormorant Garamond",Georgia,serif;color:var(--grey);margin-bottom:4px;letter-spacing:0}
+.pr .price.q{font-size:clamp(26px,2.4vw,32px);font-style:italic}
+.pr ul{list-style:none;margin:0 0 16px;padding:0;font-size:14px;line-height:1.45}
+.pr ul li{border-top:1px solid var(--rule);padding:8px 0 8px 18px;position:relative}
+.pr ul li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:1px;background:var(--ink)}
+.pr .note{font:italic 500 16px/1.4 "Cormorant Garamond",Georgia,serif;color:#444;margin:0 0 18px}
+.pr .go{margin-top:auto;align-self:flex-start;font:600 12px/1 "Montserrat",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:14px 18px;min-height:44px;display:inline-flex;align-items:center;gap:10px;transition:background .2s,color .2s}
+.pr .go::after{content:"→";font-size:14px;letter-spacing:0}
+.pr .go:hover,.pr .go:focus-visible{background:var(--ink);color:#fff;outline:none}
+.pr p.foot{border:0;padding:0;display:block;font-size:13px;line-height:1.55;color:var(--grey);margin:12px 0 0;max-width:80ch}
+.pr .setup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--ink)}
+.pr .setup>div{padding:22px clamp(14px,1.8vw,24px) 24px}
+.pr .setup>div+div{border-left:1px solid var(--ink)}
+.pr .setup>div:first-child{padding-left:0}.pr .setup>div:last-child{padding-right:0}
+.pr .setup p,.pr .fee p{margin:0;font-size:14px;line-height:1.6;color:#2a2a2a}
+.pr .fee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 clamp(20px,3vw,48px);padding:22px 0 26px;border-bottom:1px solid var(--ink)}
+.pr .fee ol{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(20px,3vw,40px);font-size:14px;line-height:1.45}
+.pr .fee ol li{break-inside:avoid;border-top:1px solid var(--rule);padding:9px 0;display:grid;grid-template-columns:28px minmax(0,1fr)}
+.pr .fee ol li span{font:italic 500 18px/1 "Cormorant Garamond",Georgia,serif}
+.pr .fee .note{margin:16px 0 18px}
+.pr .wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,3vw,48px);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:22px 0 26px}
+.pr .wide .rt{display:flex;flex-direction:column}
+.pr .wide p.d{margin:0;font-size:15px;line-height:1.6;color:#2a2a2a;max-width:52ch}
+.pr .menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);columns:2;column-gap:clamp(20px,3vw,48px)}
+.pr .menu li{break-inside:avoid;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule);padding:13px 0;font-size:15px}
+.pr .menu li::before{display:none}
+.pr .menu .dots{flex:1;border-bottom:1px dotted #999;transform:translateY(-4px)}
+.pr .menu b{font:600 17px/1 "Playfair Display",Georgia,serif;white-space:nowrap}
+.pr .menu b i{font:italic 500 17px/1 "Cormorant Garamond",Georgia,serif;font-weight:500}
+.pr .partner{margin-top:clamp(28px,4vw,48px);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:clamp(20px,3vw,34px);display:flex;justify-content:space-between;align-items:center;gap:18px 40px;flex-wrap:wrap}
+.pr .partner h3{font:600 clamp(24px,2.6vw,32px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 8px;letter-spacing:-.01em}
+.pr .partner p{margin:0;font-size:15px;line-height:1.6;color:#2a2a2a;max-width:60ch}
+.pr .partner .go{margin:0;align-self:center}
+@media(max-width:980px){.pr .pk{--n:2!important}.pr .pk>article:nth-child(3){border-left:0;padding-left:0}.pr .pk>article:nth-child(2){padding-right:0}.pr .pk>article:nth-child(n+3){border-top:1px solid var(--ink)}
+.pr .setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr .setup>div:first-child{grid-column:1/-1;padding-right:0;border-bottom:1px solid var(--ink)}.pr .setup>div:nth-child(2){border-left:0;padding-left:0}
+.pr .fee,.pr .wide{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:600px){.pr .pk{--n:1!important}.pr .pk>article{padding-left:0!important;padding-right:0!important;border-left:0!important}.pr .pk>article+article{border-top:1px solid var(--ink)}
+.pr .setup{grid-template-columns:minmax(0,1fr)}.pr .setup>div{padding-left:0!important;padding-right:0!important;border-left:0!important}.pr .setup>div+div{border-top:1px solid var(--rule)}
+.pr .fee ol,.pr .menu{columns:1}.pr .ph{grid-template-columns:minmax(0,1fr)}.pr .ph .num{grid-row:auto}}
+.pr .partner h3{text-transform:none;letter-spacing:-.01em}
+.pr .setup p.tier{font-size:11px;line-height:1.3;color:var(--grey);margin:0 0 8px}
+.pr .wide ul li{display:block}
 </style>
 </head>
 <body>
@@ -172,9 +230,92 @@ h1.mast{margin:0}
   <div><span class="num">04</span><h3>Strategy &amp; Consulting</h3><p>Find the gaps in your communication, understand your market position and get a clear strategy with a content plan your team can implement.</p></div>
  </div>
 </div></div></section>
-<section class="band" id="ways" aria-labelledby="ways-h"><div class="svc"><div class="sheet">
- <div class="kick"><span>Ways to work with us</span><span>Prices · Formats · Questions</span></div>
+<section class="band" id="ways" aria-labelledby="ways-h"><div class="svc pr"><div class="sheet">
+ <div class="kick"><span>Packages &amp; pricing</span><span>Prices in EUR</span></div>
  <h2 id="ways-h">Ways to Work with Us</h2>
+ <p class="lead">Choose the services your business needs, from ongoing social media management to individual content production and strategic consulting.</p>
+
+ <div class="part">
+  <div class="ph"><span class="num">01</span><h3>Content Production</h3><p>Standalone photo and video production for social media, advertising campaigns, product launches and brand events.</p></div>
+  <div class="pk" style="--n:4">
+   <article><p class="tier">Short production</p><h4>Focused Shoot</h4><p class="price">€150</p>
+    <ul><li>1 hour of shooting</li><li>1 location</li><li>1 edited short-form video</li><li>Colour grading &amp; sound design</li><li>Digital file delivery</li></ul>
+    <p class="note">Product presentations, individual service promotion and short social media campaigns.</p>
+    <a class="go" href="mailto:info@digitalia.site?subject=Book%20a%20shoot">Book a shoot</a></article>
+   <article><p class="tier">Batch production</p><h4>Content Session</h4><p class="price">€450</p>
+    <ul><li>Up to 3 hours of shooting</li><li>Pre-production planning</li><li>1 location</li><li>3 edited short-form videos</li><li>Colour grading &amp; sound design</li><li>Digital file delivery</li></ul>
+    <p class="note">Businesses requiring a series of videos from a single production session.</p>
+    <a class="go" href="mailto:info@digitalia.site?subject=Book%20a%20session">Book a session</a></article>
+   <article><p class="tier">Extended production</p><h4>Brand Content Day</h4><p class="price">€900</p>
+    <ul><li>Up to 6 hours of shooting</li><li>Creative direction</li><li>Production planning</li><li>Up to 6 edited short-form videos</li><li>Multiple content formats</li><li>Digital file delivery</li></ul>
+    <p class="note">Brand campaigns, collections, product launches and monthly content production.</p>
+    <a class="go" href="mailto:info@digitalia.site?subject=Plan%20a%20content%20day">Plan a content day</a></article>
+   <article><p class="tier">Custom production</p><h4>Events &amp; Campaigns</h4><p class="price q">Custom quote</p>
+    <ul><li>Fashion shows</li><li>Trade fairs &amp; exhibitions</li><li>Business events</li><li>Brand launches</li><li>Interviews &amp; editorial films</li><li>On-location media coverage</li></ul>
+    <p class="note">Production scope and deliverables agreed according to your event or campaign brief.</p>
+    <a class="go" href="mailto:info@digitalia.site?subject=Request%20a%20quote">Request a quote</a></article>
+  </div>
+  <p class="foot">Production packages do not include social media management, publishing or advertising management. Travel expenses are quoted separately.</p>
+ </div>
+
+ <div class="part">
+  <div class="ph"><span class="num">02</span><h3>Social Media Management</h3><p>Choose ongoing remote management using your own visual materials, or a wider service including strategy, production and advertising.</p></div>
+  <div class="pk" style="--n:2">
+   <article><p class="tier">Remote management</p><h4>Existing Strategy</h4><p class="price"><span class="fr">From</span>€550<small>/ month</small></p>
+    <ul><li>Management of one social media platform</li><li>Up to 6 feed posts per month</li><li>Monthly content planning support</li><li>Implementation of your existing strategy</li><li>Copywriting &amp; basic adaptation of supplied assets</li><li>Scheduling &amp; publishing</li><li>Monthly performance overview</li></ul>
+    <p class="note">No on-location shooting or strategy development included. Additional services are quoted separately.</p></article>
+   <article><p class="tier">Tailored management</p><h4>Extended Support</h4><p class="price q">Custom quote</p>
+    <ul><li>Agreed number of posts, Reels &amp; Stories</li><li>Editorial planning &amp; copywriting</li><li>Content creation and editing</li><li>Publishing across agreed platforms</li><li>On-location production, if required</li><li>Paid advertising management, if required</li><li>Performance monitoring &amp; optimisation</li></ul>
+    <p class="note">The monthly fee depends on your content volume, production needs and agreed responsibilities.</p></article>
+  </div>
+  <div class="setup">
+   <div><p class="tier">Strategy &amp; setup</p><p>If you already have an approved strategy, remote management can start immediately after onboarding. If a new strategy is required, the first month includes a separately quoted strategy and setup fee in addition to the agreed management fee.</p></div>
+   <div><p class="tier">First month · if required</p><p>Social media audit, market and competitor analysis, audience research, brand positioning, communication strategy, visual direction and initial planning.</p></div>
+   <div><p class="tier">From month two</p><p>Ongoing implementation of the agreed strategy. The monthly fee reflects the agreed content volume and services, without the one-time setup fee.</p></div>
+  </div>
+  <div class="fee">
+   <div><h4>What determines your monthly fee?</h4></div>
+   <div>
+    <ol><li><span>01</span>Number and formats of monthly publications</li><li><span>02</span>Stories frequency</li><li><span>03</span>Number of social media platforms</li><li><span>04</span>Photo &amp; video production and editing requirements</li><li><span>05</span>Advertising management</li><li><span>06</span>Number of business locations</li><li><span>07</span>Content languages</li></ol>
+    <p class="note">Advertising budgets and travel expenses are quoted separately.</p>
+    <a class="go" href="mailto:info@digitalia.site?subject=Personalised%20proposal">Request a personalised proposal</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="part">
+  <div class="ph"><span class="num">03</span><h3>Strategy &amp; Consulting</h3><p>Identify gaps in your current communication, understand your competitive position and establish a clear direction for your social media marketing.</p></div>
+  <div class="wide">
+   <div><p class="tier">Strategic support</p><h4>Social Media Audit &amp; Strategy</h4><p class="price"><span class="fr">From</span>€350</p>
+    <p class="d">Designed for businesses managing their own social media, companies with internal marketing teams and brands preparing to launch or reposition themselves.</p></div>
+   <div class="rt">
+    <ul><li>Social media performance audit</li><li>Market &amp; competitor analysis</li><li>Target audience research</li><li>Brand positioning</li><li>Content strategy</li><li>Actionable recommendations</li></ul>
+    <p class="note">Final pricing depends on the scope and depth of the analysis.</p>
+    <a class="go" href="mailto:info@digitalia.site?subject=Strategy">Discuss your strategy</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="part">
+  <div class="ph"><span class="num">04</span><h3>Additional Services</h3></div>
+  <ul class="menu">
+   <li>Video editing from existing footage<span class="dots"></span><b><i>from</i> €50</b></li>
+   <li>Additional shooting hour<span class="dots"></span><b>€150</b></li>
+   <li>AI-generated video &amp; animation<span class="dots"></span><b><i>on request</i></b></li>
+   <li>Advertising campaign management<span class="dots"></span><b><i>on request</i></b></li>
+   <li>Multilingual content &amp; localisation<span class="dots"></span><b><i>on request</i></b></li>
+   <li>Travel &amp; on-location expenses<span class="dots"></span><b><i>quoted separately</i></b></li>
+  </ul>
+ </div>
+
+ <div class="partner">
+  <div><h3>Need a local partner in Italy?</h3><p>On-location content production, local brand communications and ongoing support for international companies and agencies operating in Italy.</p></div>
+  <a class="go" href="mailto:info@digitalia.site?subject=Partnership">Discuss a partnership</a>
+ </div>
+</div></div></section>
+<section class="band" id="faq" aria-labelledby="faq-h"><div class="svc"><div class="sheet">
+ <div class="kick"><span>FAQ</span><span>Questions · Formats · Collaboration</span></div>
+ <h2 id="faq-h">Frequently Asked Questions</h2>
  <div class="faq">
   <div class="col">
   <details><summary><span class="num">01</span><span class="q">Can you manage my social media without producing new content?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. We can work with your existing photo and video assets or collaborate with your marketing team, photographers and videographers, providing creative direction, scripts and shooting briefs according to the agreed scope.</p></details>
@@ -205,7 +346,7 @@ document.getElementById("list").innerHTML=`<section class="band v v3 ca" id="top
  <div class="top"><span>Milan · Porto Cervo · Italy</span><span>Social media · Content · Editorial</span></div>
  <h1 class="mast">Anastasia Bene Media</h1>
  <div class="rules"></div>
- <nav class="nv" aria-label="Menu"><a href="#services">Services</a><a href="#top">Work</a><a href="#top">About</a><a href="#talk">Contact</a></nav>
+ <nav class="nv" aria-label="Menu"><a href="#services">Services</a><a href="#ways">Pricing</a><a href="#top">About</a><a href="#talk">Contact</a></nav>
  <div class="hero">
   <div class="main">
    <div class="kick">Milan · Porto Cervo · Italy</div>
