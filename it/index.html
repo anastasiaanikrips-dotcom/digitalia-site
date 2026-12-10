@@ -579,11 +579,12 @@ h1.mast{margin:0}
    </ul>
   </div>
   <div>
-   <form action="https://formsubmit.co/info@digitalia.site" method="POST" novalidate id="cform">
-    <input type="hidden" name="_subject" value="Nuova richiesta da digitalia.site (IT)">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://digitalia.site/it/?sent=1#sent">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <form action="https://api.web3forms.com/submit" method="POST" novalidate id="cform">
+    <input type="hidden" name="access_key" value="6209ea5b-0881-4abb-b87c-0e8924f93269">
+    <input type="hidden" name="subject" value="Nuova richiesta da digitalia.site (IT)">
+    <input type="hidden" name="from_name" value="digitalia.site">
+    <input type="hidden" name="redirect" value="https://digitalia.site/it/?sent=1#sent">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <p class="ok" id="sent" role="status">Grazie! La vostra richiesta è stata inviata. Vi contatteremo a breve.</p>
     <label>Nome<input name="name" required autocomplete="name"></label>
     <label>Email<input type="email" name="email" required autocomplete="email"></label>
