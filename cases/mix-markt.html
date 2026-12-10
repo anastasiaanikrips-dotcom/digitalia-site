@@ -144,6 +144,7 @@ body{margin:0;background:#f3f3f1;color:var(--ink);font:16px/1.55 "Montserrat",sy
 .cs-pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);align-items:start;margin:clamp(20px,2.6vw,28px) 0}
 .cs-pair .cs-desc{margin:0!important}
 @media(max-width:860px){.cs-pair{grid-template-columns:minmax(0,1fr)}}
+.cs .cs-v video{background:#111;z-index:1}
 </style>
 </head>
 <body>
@@ -196,7 +197,7 @@ body{margin:0;background:#f3f3f1;color:var(--ink);font:16px/1.55 "Montserrat",sy
   <div class="wide-h" style="margin-top:clamp(6px,1vw,10px)"><i>08</i><h2>Selected media productions</h2></div>
   <p class="media-lead">Product advertising, branded entertainment, customer interviews, culinary storytelling, seasonal campaigns, store launch communications and promotional videos.</p>
   <div class="cs-reel">
-   <div class="cs-track" tabindex="0" aria-label="Case videos"><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Product advertising</figcaption></figure><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Branded entertainment</figcaption></figure><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Customer interviews</figcaption></figure><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Culinary storytelling</figcaption></figure><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Seasonal campaigns</figcaption></figure><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Store launches</figcaption></figure><figure><div class="cs-v"><span class="cs-play" aria-hidden="true"></span></div><figcaption>Promotional videos</figcaption></figure></div>
+   <div class="cs-track" tabindex="0" aria-label="Case videos"><figure><div class="cs-v"><video src="../media/mixmarkt/viral-humour.mp4" poster="../media/mixmarkt/viral-humour.jpg" controls playsinline preload="none"></video></div><figcaption>Viral humour</figcaption></figure><figure><div class="cs-v"><video src="../media/mixmarkt/ai-content.mp4" poster="../media/mixmarkt/ai-content.jpg" controls playsinline preload="none"></video></div><figcaption>AI-generated content</figcaption></figure><figure><div class="cs-v"><video src="../media/mixmarkt/branded-entertainment.mp4" poster="../media/mixmarkt/branded-entertainment.jpg" controls playsinline preload="none"></video></div><figcaption>Branded entertainment</figcaption></figure><figure><div class="cs-v"><video src="../media/mixmarkt/customer-stories.mp4" poster="../media/mixmarkt/customer-stories.jpg" controls playsinline preload="none"></video></div><figcaption>Customer stories</figcaption></figure></div>
    <div class="cs-nav"><button type="button" class="prev" aria-label="Previous videos">←</button><button type="button" class="next" aria-label="Next videos">→</button></div>
   </div>
 
@@ -217,5 +218,6 @@ const upd=()=>{const max=t.scrollWidth-t.clientWidth-2;p.disabled=t.scrollLeft<=
 const step=d=>{const f=t.querySelector('figure');t.scrollBy({left:d*(f.offsetWidth+20),behavior:'smooth'})};
 p.onclick=()=>step(-1);n.onclick=()=>step(1);t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();});
 </script>
+<script>document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);</script>
 </body>
 </html>
