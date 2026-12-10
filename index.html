@@ -140,7 +140,8 @@ h1.mast{margin:0}
 /* ways to work: two-column FAQ in newspaper rules */
 #ways{padding-top:0}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);border-top:3px solid var(--ink);padding-top:7px}
-.faq details{border-top:1px solid var(--ink);align-self:start}
+.faq .col{min-width:0}
+.faq details{border-top:1px solid var(--ink)}
 .faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) 18px;gap:14px;align-items:baseline;padding:16px 0}
 .faq summary::-webkit-details-marker{display:none}
 .faq .num{font:italic 500 24px/1 "Cormorant Garamond",Georgia,serif}
@@ -175,16 +176,20 @@ h1.mast{margin:0}
  <div class="kick"><span>Ways to work with us</span><span>Prices · Formats · Questions</span></div>
  <h2 id="ways-h">Ways to Work with Us</h2>
  <div class="faq">
+  <div class="col">
   <details><summary><span class="num">01</span><span class="q">Can you manage my social media without producing new content?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. We can work with your existing photo and video assets or collaborate with your marketing team, photographers and videographers, providing creative direction, scripts and shooting briefs according to the agreed scope.</p></details>
   <details><summary><span class="num">02</span><span class="q">What is included in social media management starting at €550 per month?</span><span class="pm" aria-hidden="true"></span></summary><p>The starting package includes remote management of one social media platform, up to six feed posts per month, content planning support, copywriting and publishing, based on your existing visual assets and communication strategy. Strategy development, on-location production and advertising management are available separately.</p></details>
   <details><summary><span class="num">03</span><span class="q">Why does the first month of full-service management cost more?</span><span class="pm" aria-hidden="true"></span></summary><p>When a new strategy is required, the first month includes market and competitor analysis, audience research, brand positioning, visual direction and communication strategy development. Subsequent monthly fees depend on the agreed volume of content and services.</p></details>
   <details><summary><span class="num">04</span><span class="q">Can we work together if my business is based outside Italy?</span><span class="pm" aria-hidden="true"></span></summary><p>Absolutely. We work remotely with international businesses and agencies, providing social media management, strategic consulting, content localisation and on-location media production in Italy.</p></details>
   <details><summary><span class="num">05</span><span class="q">Where do you offer photo and video production?</span><span class="pm" aria-hidden="true"></span></summary><p>We operate primarily in Milan, Monza, Porto Cervo and across Sardinia. Production in other Italian cities and abroad can be arranged. Travel expenses are quoted separately.</p></details>
+  </div>
+  <div class="col">
   <details><summary><span class="num">06</span><span class="q">How involved do I need to be in content production?</span><span class="pm" aria-hidden="true"></span></summary><p>We can take care of creative concepts, scripts and shooting plans. Everything is submitted for your approval before production begins, so the content reflects your brand identity and business goals.</p></details>
   <details><summary><span class="num">07</span><span class="q">Is the advertising budget included in the monthly fee?</span><span class="pm" aria-hidden="true"></span></summary><p>Ad spend is separate from the service fee. Campaign management can be included in your monthly package or booked as an additional service.</p></details>
   <details><summary><span class="num">08</span><span class="q">How soon can I expect results from social media marketing?</span><span class="pm" aria-hidden="true"></span></summary><p>It depends on your market, starting position, budget and objectives. For ongoing social media management, we recommend an initial collaboration of at least three months to allow time for implementation, performance analysis and optimisation.</p></details>
   <details><summary><span class="num">09</span><span class="q">Can you manage social media in multiple languages?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. We create content in English, Italian and Russian, adapting communication to the cultural and commercial context of each audience.</p></details>
   <details><summary><span class="num">10</span><span class="q">Can I book a strategy without ongoing management?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. Social media audits and strategy development are available as standalone services, starting at €350. You receive strategic recommendations and an actionable content plan that you or your team can implement.</p></details>
+  </div>
  </div>
  <div class="talk" id="talk">
   <div><h3 class="tk">Have something else in mind?</h3><p>Tell us about your business and what you need. We’ll help you find the right format of collaboration.</p></div>
