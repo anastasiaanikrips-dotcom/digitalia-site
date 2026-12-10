@@ -208,5 +208,8 @@ const step=d=>{const f=t.querySelector('figure');t.scrollBy({left:d*(f.offsetWid
 p.onclick=()=>step(-1);n.onclick=()=>step(1);t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();});
 </script>
 <script>document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);</script>
+<script>
+if(new URLSearchParams(location.search).get('from')==='about')document.querySelectorAll('a.back,a.go').forEach(a=>{if(a.getAttribute('href')==='../#cases'){a.href='../#about';a.textContent='← Back to About';}});
+</script>
 </body>
 </html>
