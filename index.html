@@ -137,6 +137,26 @@ h1.mast{margin:0}
 @media(max-width:600px){.svc .cols{grid-template-columns:minmax(0,1fr)}.svc .cols>div{padding-left:0!important;padding-right:0!important;border-left:0!important}}
 #services{padding-top:0}
 .svc p.tags{margin-top:14px;font:italic 500 17px/1.4 "Cormorant Garamond",Georgia,serif;color:var(--grey)}
+/* ways to work: two-column FAQ in newspaper rules */
+#ways{padding-top:0}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);border-top:3px solid var(--ink);padding-top:7px}
+.faq details{border-top:1px solid var(--ink);align-self:start}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) 18px;gap:14px;align-items:baseline;padding:16px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq .num{font:italic 500 24px/1 "Cormorant Garamond",Georgia,serif}
+.faq .q{font:600 15px/1.4 "Montserrat",system-ui,sans-serif}
+.faq .pm{position:relative;width:12px;height:12px;align-self:center}
+.faq .pm::before,.faq .pm::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:var(--ink);transition:transform .25s ease}
+.faq .pm::after{transform:rotate(90deg)}
+.faq details[open] .pm::after{transform:rotate(0)}
+.faq summary:hover .q{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.faq summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.faq details p{margin:0 0 20px;padding-left:calc(24px + 14px);font-size:15px;line-height:1.6;color:#2a2a2a;max-width:60ch}
+.talk{display:flex;justify-content:space-between;align-items:center;gap:18px 40px;flex-wrap:wrap;border-top:1px solid var(--ink);border-bottom:3px solid var(--ink);margin-top:0;padding:clamp(22px,3vw,34px) 0}
+.talk .tk{font:600 clamp(24px,2.6vw,32px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 8px;letter-spacing:-.01em;text-transform:none}
+.talk p{margin:0;font-size:15px;line-height:1.6;color:#2a2a2a;max-width:52ch}
+.talk .btn{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:15px 28px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -151,6 +171,26 @@ h1.mast{margin:0}
   <div><span class="num">04</span><h3>Strategy &amp; Consulting</h3><p>Find the gaps in your communication, understand your market position and get a clear strategy with a content plan your team can implement.</p></div>
  </div>
 </div></div></section>
+<section class="band" id="ways" aria-labelledby="ways-h"><div class="svc"><div class="sheet">
+ <div class="kick"><span>Ways to work with us</span><span>Prices · Formats · Questions</span></div>
+ <h2 id="ways-h">Ways to Work with Us</h2>
+ <div class="faq">
+  <details><summary><span class="num">01</span><span class="q">Can you manage my social media without producing new content?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. We can work with your existing photo and video assets or collaborate with your marketing team, photographers and videographers, providing creative direction, scripts and shooting briefs according to the agreed scope.</p></details>
+  <details><summary><span class="num">02</span><span class="q">What is included in social media management starting at €550 per month?</span><span class="pm" aria-hidden="true"></span></summary><p>The starting package includes remote management of one social media platform, up to six feed posts per month, content planning support, copywriting and publishing, based on your existing visual assets and communication strategy. Strategy development, on-location production and advertising management are available separately.</p></details>
+  <details><summary><span class="num">03</span><span class="q">Why does the first month of full-service management cost more?</span><span class="pm" aria-hidden="true"></span></summary><p>When a new strategy is required, the first month includes market and competitor analysis, audience research, brand positioning, visual direction and communication strategy development. Subsequent monthly fees depend on the agreed volume of content and services.</p></details>
+  <details><summary><span class="num">04</span><span class="q">Can we work together if my business is based outside Italy?</span><span class="pm" aria-hidden="true"></span></summary><p>Absolutely. We work remotely with international businesses and agencies, providing social media management, strategic consulting, content localisation and on-location media production in Italy.</p></details>
+  <details><summary><span class="num">05</span><span class="q">Where do you offer photo and video production?</span><span class="pm" aria-hidden="true"></span></summary><p>We operate primarily in Milan, Monza, Porto Cervo and across Sardinia. Production in other Italian cities and abroad can be arranged. Travel expenses are quoted separately.</p></details>
+  <details><summary><span class="num">06</span><span class="q">How involved do I need to be in content production?</span><span class="pm" aria-hidden="true"></span></summary><p>We can take care of creative concepts, scripts and shooting plans. Everything is submitted for your approval before production begins, so the content reflects your brand identity and business goals.</p></details>
+  <details><summary><span class="num">07</span><span class="q">Is the advertising budget included in the monthly fee?</span><span class="pm" aria-hidden="true"></span></summary><p>Ad spend is separate from the service fee. Campaign management can be included in your monthly package or booked as an additional service.</p></details>
+  <details><summary><span class="num">08</span><span class="q">How soon can I expect results from social media marketing?</span><span class="pm" aria-hidden="true"></span></summary><p>It depends on your market, starting position, budget and objectives. For ongoing social media management, we recommend an initial collaboration of at least three months to allow time for implementation, performance analysis and optimisation.</p></details>
+  <details><summary><span class="num">09</span><span class="q">Can you manage social media in multiple languages?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. We create content in English, Italian and Russian, adapting communication to the cultural and commercial context of each audience.</p></details>
+  <details><summary><span class="num">10</span><span class="q">Can I book a strategy without ongoing management?</span><span class="pm" aria-hidden="true"></span></summary><p>Yes. Social media audits and strategy development are available as standalone services, starting at €350. You receive strategic recommendations and an actionable content plan that you or your team can implement.</p></details>
+ </div>
+ <div class="talk" id="talk">
+  <div><h3 class="tk">Have something else in mind?</h3><p>Tell us about your business and what you need. We’ll help you find the right format of collaboration.</p></div>
+  <a class="btn" href="mailto:info@digitalia.site">Let’s talk</a>
+ </div>
+</div></div></section>
 
 <script>
 {
@@ -160,7 +200,7 @@ document.getElementById("list").innerHTML=`<section class="band v v3 ca" id="top
  <div class="top"><span>Milan · Porto Cervo · Italy</span><span>Social media · Content · Editorial</span></div>
  <h1 class="mast">Anastasia Bene Media</h1>
  <div class="rules"></div>
- <nav class="nv" aria-label="Menu"><a href="#services">Services</a><a href="#top">Work</a><a href="#top">About</a><a href="#top">Contact</a></nav>
+ <nav class="nv" aria-label="Menu"><a href="#services">Services</a><a href="#top">Work</a><a href="#top">About</a><a href="#talk">Contact</a></nav>
  <div class="hero">
   <div class="main">
    <div class="kick">Milan · Porto Cervo · Italy</div>
