@@ -249,7 +249,7 @@ h1.mast{margin:0}
 .ct .hp{position:absolute;left:-9999px}
 .ct .ok{display:none;grid-column:1/-1;border:1px solid var(--ink);padding:14px 16px;font-size:15px}
 .ct .ok:target,.ct .ok.on{display:block}
-.ct label.bad{color:#b3261e}.ct label.bad input,.ct label.bad textarea{border-color:#b3261e;border-bottom-width:2px}.ct .err{display:none;grid-column:1/-1;margin:0;color:#b3261e;font-size:14px}.ct .err.on{display:block}.ct .send .btn:active{transform:translateY(1px)}.ct .send .btn[disabled]{opacity:.6;cursor:wait}
+.ct label.bad{color:#b3261e}.ct label.bad input,.ct label.bad textarea{border-color:#b3261e;border-bottom-width:2px}.ct .err a{color:inherit}.ct .err{display:none;grid-column:1/-1;margin:0;color:#b3261e;font-size:14px}.ct .err.on{display:block}.ct .send .btn:active{transform:translateY(1px)}.ct .send .btn[disabled]{opacity:.6;cursor:wait}
 
 @media(max-width:860px){.ct .grid,.ct form{grid-template-columns:minmax(0,1fr)}.ct .grid{gap:24px}}
 /* cases: flagship case + compact rows */
@@ -592,6 +592,7 @@ h1.mast{margin:0}
     <label>Servizio<select name="service"><option>Gestione dei social media</option><option>Produzione di contenuti</option><option>Strategia e consulenza</option><option>Partnership in Italia</option><option>Altro</option></select></label>
     <label class="full">Messaggio<textarea name="message" required placeholder="Raccontateci della vostra attività e di cosa avete bisogno"></textarea></label>
     <p class="err" id="cerr" role="alert">Inserite nome, un indirizzo email valido e un breve messaggio.</p>
+    <p class="err" id="cfail" role="alert">Ci dispiace, non è stato possibile inviare il modulo. Scriveteci su <a href="https://wa.me/393296057559" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:info@digitalia.site">info@digitalia.site</a>.</p>
     <p class="consent">Inviando il modulo accettate che i vostri dati vengano usati solo per rispondere alla vostra richiesta.</p>
     <div class="send"><button class="btn" type="submit">Invia richiesta</button><p>Oppure scriveteci su <a href="https://wa.me/393296057559?text=Ciao%21%20Vorrei%20parlare%20di%20un%20audit%20e%20di%20una%20strategia%20social." target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> per una risposta più rapida.</p></div>
    </form>
@@ -640,7 +641,7 @@ body.querySelector('div').inert=true;});
 f.addEventListener('input',ev=>{const l=ev.target.closest('label');if(l&&ev.target.checkValidity())l.classList.remove('bad');});
 f.addEventListener('submit',ev=>{let first=null;f.querySelectorAll('[required]').forEach(i=>{const ok=i.value.trim()!==''&&i.checkValidity();i.closest('label').classList.toggle('bad',!ok);if(!ok&&!first)first=i;});
 if(first){ev.preventDefault();e.classList.add('on');first.focus();return;}
-e.classList.remove('on');const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Invio in corso…';});
+e.classList.remove('on');ev.preventDefault();const b=f.querySelector('button[type=submit]'),x=document.getElementById('cfail');x.classList.remove('on');b.disabled=true;b.textContent='Invio in corso…';const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:ac.signal}).then(r=>r.json()).then(d=>{if(!d.success)throw 0;f.reset();const ok=document.getElementById('sent');ok.classList.add('on');ok.scrollIntoView({block:'center',behavior:'smooth'});}).catch(()=>{x.classList.add('on');}).finally(()=>{clearTimeout(tm);b.disabled=false;b.textContent=b.dataset.t;});});
 addEventListener('pageshow',()=>{const b=f.querySelector('button[type=submit]');b.disabled=false;b.textContent=b.dataset.t||b.textContent;});f.querySelector('button[type=submit]').dataset.t=f.querySelector('button[type=submit]').textContent;if(location.search.includes('sent=1'))document.getElementById('sent').classList.add('on');})();
 </script>
 </body>
