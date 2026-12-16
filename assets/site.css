@@ -107,3 +107,7 @@ ul.res4l li::before{content:"";position:absolute;left:0;top:calc(50% - 4px);widt
 .chap ul.res4l li{break-inside:avoid}
 .perf.res4 li::before,ul.res4l li::before{top:calc(12px + .42em)!important}
 .perf.res4 li:first-child::before{top:calc(2px + .42em)!important}
+/* highlighted customer quote (Mix Markt, Dec 16) */
+blockquote.cs-quote{margin:clamp(18px,2.4vw,28px) 0;padding:6px 0 6px clamp(16px,2vw,24px);border-left:4px solid #C9E56A}
+blockquote.cs-quote p{margin:0 0 10px!important;font:italic 500 clamp(21px,2.2vw,28px)/1.3 "Cormorant Garamond",Georgia,serif!important;color:#111}
+blockquote.cs-quote cite{display:block;font:500 11px/1.4 Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#6b6b6b}
