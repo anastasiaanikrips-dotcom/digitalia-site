@@ -92,3 +92,18 @@ html[lang=ru] .cs .cs-body:not(.open)::after{content:"Смотреть виде�
 .cs .cs-body.open::after{content:none}
 .cs .cs-body{position:relative}
 .cs .cs-body.tease:not(.open)>div>*:not(.cs-reel){display:none}
+/* qualitative results card (beauty case, Dec 16) */
+.perf.res4 ul{list-style:none;margin:0;padding:0}
+.perf.res4 li{position:relative;padding:12px 0 12px 20px;border-top:1px solid var(--rule,#ddd);font:500 clamp(16px,1.5vw,19px)/1.35 "Playfair Display",Georgia,serif;color:#111}
+.perf.res4 li:first-child{border-top:0;padding-top:2px}
+.perf.res4 li::before{content:"";position:absolute;left:0;top:calc(50% - 4px);width:8px;height:8px;background:#C9E56A;border:1px solid #111}
+.perf.res4 li:first-child::before{top:calc(50% - 8px)}
+ul.res4l{list-style:none;margin:0 0 18px;padding:0}
+ul.res4l li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--rule,#ddd);font:500 clamp(17px,1.6vw,20px)/1.35 "Playfair Display",Georgia,serif}
+ul.res4l li:last-child{border-bottom:1px solid var(--rule,#ddd)}
+ul.res4l li::before{content:"";position:absolute;left:0;top:calc(50% - 4px);width:8px;height:8px;background:#C9E56A;border:1px solid #111}
+.res-scale{font-style:italic}
+.chap ul.res4l{columns:auto!important;column-count:1!important;display:block!important;grid-template-columns:none!important}
+.chap ul.res4l li{break-inside:avoid}
+.perf.res4 li::before,ul.res4l li::before{top:calc(12px + .42em)!important}
+.perf.res4 li:first-child::before{top:calc(2px + .42em)!important}
