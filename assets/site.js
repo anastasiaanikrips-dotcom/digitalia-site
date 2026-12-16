@@ -29,5 +29,5 @@ t.addEventListener('click',function(e){var f=e.target.closest('figure');if(!f||!
 document.querySelectorAll('.cs-case').forEach(function(a){var b=a.querySelector('.cs-body'),tg=a.querySelector('.cs-tog');if(!b||!tg||!b.querySelector('video'))return;
 b.addEventListener('click',function(e){if(!b.classList.contains('tease')||b.classList.contains('open'))return;e.preventDefault();e.stopPropagation();b.classList.remove('tease');tg.click();},true);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.disconnect();
-[[250,1],[950,0],[1300,1],[2000,0]].forEach(function(s){setTimeout(function(){if(b.classList.contains('open'))return;b.classList.toggle('tease',!!s[1]);},s[0]);});});},{threshold:0,rootMargin:'0px 0px -35% 0px'});
+[[250,1],[950,0],[1300,1]].forEach(function(s){setTimeout(function(){if(b.classList.contains('open'))return;b.classList.toggle('tease',!!s[1]);},s[0]);});});},{threshold:0,rootMargin:'0px 0px -35% 0px'});
 io.observe(tg);});})();
