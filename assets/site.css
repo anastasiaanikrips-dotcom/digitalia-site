@@ -53,3 +53,4 @@ h1,h2,h3,h4{overflow-wrap:break-word}
 .dots+b{flex-shrink:0;white-space:nowrap}
 .cs-chain{font:500 13px/1.45 "Montserrat",system-ui,sans-serif;color:#111;margin:-2px 0 10px;display:flex;gap:8px;align-items:baseline}
 .cs-chain::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:#C9E56A;transform:translateY(-1px)}
+.pr p.setup-l,p.setup-l{font:italic 500 clamp(20px,1.8vw,24px)/1.35 "Cormorant Garamond",Georgia,serif;color:#111;margin:clamp(20px,2.6vw,30px) 0 clamp(22px,3vw,34px);padding:0;border:0;max-width:none}
