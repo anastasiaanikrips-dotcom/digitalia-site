@@ -75,3 +75,20 @@ strong.key{font-weight:700;color:#111;text-decoration:underline;text-decoration-
 /* .go buttons: transparent, arrow in a small lime square (variant G, Dec 16) */
 .go::after{background:#C9E56A;color:#111!important;width:30px;height:30px;display:inline-flex!important;align-items:center;justify-content:center;font-size:15px!important;margin-right:-8px;flex:0 0 30px!important;min-width:30px}
 .go:hover::after,.go:focus-visible::after{background:transparent!important;color:#111!important}
+
+/* collapsed case "tease": video strip peeks out twice when case scrolls into view (Dec 16) */
+.cs .cs-body:not(.open)>div{max-height:0;transition:max-height .32s cubic-bezier(.3,.7,.3,1)}
+.cs .cs-body.tease:not(.open){grid-template-rows:1fr;position:relative;cursor:pointer}
+.cs .cs-body.tease:not(.open)>div{max-height:72px;border-bottom:1px solid #111}
+.cs .cs-body.tease:not(.open) .cs-desc,.cs .cs-body.tease:not(.open) .cs-nav,.cs .cs-body.tease:not(.open) figcaption{display:none}
+.cs .cs-body.tease:not(.open) .cs-reel{margin-top:14px;transform:translateY(-32%)}
+.cs .cs-body.tease:not(.open) video{pointer-events:none}
+.cs .cs-body.tease:not(.open) video::-webkit-media-controls{display:none!important}
+.cs .cs-body.tease:not(.open) figure .cs-v::after{display:none!important}
+.cs .cs-body:not(.open)::after{content:"Guarda i video \2193";position:absolute;right:0;bottom:-1px;background:#C9E56A;border:1px solid #111;padding:8px 14px;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#111;opacity:0;pointer-events:none;transition:opacity .15s;z-index:6}
+html[lang=en] .cs .cs-body:not(.open)::after{content:"Watch the videos \2193"}
+html[lang=ru] .cs .cs-body:not(.open)::after{content:"Смотреть видео \2193"}
+.cs .cs-body.tease:not(.open)::after{opacity:1;transition:opacity .2s .15s}
+.cs .cs-body.open::after{content:none}
+.cs .cs-body{position:relative}
+.cs .cs-body.tease:not(.open)>div>*:not(.cs-reel){display:none}

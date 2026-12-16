@@ -23,3 +23,11 @@ function mark(){var tr=t.getBoundingClientRect();t.querySelectorAll('figure').fo
 t.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});addEventListener('resize',mark);mark();setTimeout(mark,400);
 t.addEventListener('click',function(e){var f=e.target.closest('figure');if(!f||!f.classList.contains('peek'))return;e.preventDefault();e.stopPropagation();var dir=f.classList.contains('peek-l')?-1:1;t.scrollBy({left:dir*(f.offsetWidth+20),behavior:'smooth'});},true);
 });})();
+
+/* case tease: strip peeks out twice, once per case */
+(function(){if(!('IntersectionObserver' in window))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.cs-case').forEach(function(a){var b=a.querySelector('.cs-body'),tg=a.querySelector('.cs-tog');if(!b||!tg||!b.querySelector('video'))return;
+b.addEventListener('click',function(e){if(!b.classList.contains('tease')||b.classList.contains('open'))return;e.preventDefault();e.stopPropagation();b.classList.remove('tease');tg.click();},true);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.disconnect();
+[[250,1],[950,0],[1300,1],[2000,0]].forEach(function(s){setTimeout(function(){if(b.classList.contains('open'))return;b.classList.toggle('tease',!!s[1]);},s[0]);});});},{threshold:0,rootMargin:'0px 0px -35% 0px'});
+io.observe(tg);});})();
