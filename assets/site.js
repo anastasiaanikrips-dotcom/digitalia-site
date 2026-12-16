@@ -16,3 +16,10 @@ const set=o=>{w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
 b.addEventListener('click',e=>{e.stopPropagation();set(!w.classList.contains('open'))});
 document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);b.focus()}});})();
+
+/* reels: mark half-visible videos; clicking them scrolls the reel instead of playing */
+(function(){document.querySelectorAll('.cs-track').forEach(function(t){
+function mark(){var tr=t.getBoundingClientRect();t.querySelectorAll('figure').forEach(function(f){var r=f.getBoundingClientRect();var right=r.right>tr.right+6&&r.left<tr.right-6,left=r.left<tr.left-6&&r.right>tr.left+6;f.classList.toggle('peek',right||left);f.classList.toggle('peek-l',left&&!right);});}
+t.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});addEventListener('resize',mark);mark();setTimeout(mark,400);
+t.addEventListener('click',function(e){var f=e.target.closest('figure');if(!f||!f.classList.contains('peek'))return;e.preventDefault();e.stopPropagation();var dir=f.classList.contains('peek-l')?-1:1;t.scrollBy({left:dir*(f.offsetWidth+20),behavior:'smooth'});},true);
+});})();
