@@ -58,3 +58,10 @@ strong.key{font-weight:700;color:#111;text-decoration:underline;text-decoration-
 /* buttons: orange on hover, arrow turns black (Dec 16) */
 .go:hover,.go:focus-visible,.btn:hover,.btn:focus-visible,.cs .cs-more:hover,.cs .cs-more:focus-visible,.cs-more:hover,.jump a:hover,.jump a:focus-visible,.cs .cs-nav button:hover,.cs .cs-nav button:focus-visible,.cs .cs-list .body a:hover,.cs .cs-list .body a:focus-visible,form button[type=submit]:hover,form button[type=submit]:focus-visible{background:#F2A65A!important;border-color:#F2A65A!important;color:#111!important;outline:none!important}
 .go:hover::after,.go:focus-visible::after,.btn:hover::after,.btn:focus-visible::after,.cs-more:hover::after,.cs-more:focus-visible::after{color:#111!important}
+/* video reels: last video peeks halfway so it's clear you can scroll (Dec 16) */
+.cs .cs-track{grid-auto-columns:calc((100% - 3*20px)/3.5)!important;scroll-snap-type:x proximity}
+@media(max-width:980px){.cs .cs-track{grid-auto-columns:calc((100% - 20px)/1.5)!important}}
+@media(max-width:600px){.cs .cs-track{grid-auto-columns:66%!important}}
+.cs .cs-nav button{background:#C9E56A!important;border-color:#111!important;color:#111!important}
+.cs .cs-nav button:disabled{background:#fff!important;border-color:#ccc!important;color:#bbb!important}
+.cs .cs-nav button:not(:disabled):hover{background:#F2A65A!important}
