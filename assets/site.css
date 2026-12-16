@@ -55,3 +55,6 @@ h1,h2,h3,h4{overflow-wrap:break-word}
 .cs-chain::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:#C9E56A;transform:translateY(-1px)}
 .pr p.setup-l,p.setup-l{font:italic 500 clamp(20px,1.8vw,24px)/1.35 "Cormorant Garamond",Georgia,serif;color:#111;margin:clamp(20px,2.6vw,30px) 0 clamp(22px,3vw,34px);padding:0;border:0;max-width:none}
 strong.key{font-weight:700;color:#111;text-decoration:underline;text-decoration-color:#B8D458;text-decoration-thickness:2px;text-underline-offset:4px}
+/* buttons: orange on hover, arrow turns black (Dec 16) */
+.go:hover,.go:focus-visible,.btn:hover,.btn:focus-visible,.cs .cs-more:hover,.cs .cs-more:focus-visible,.cs-more:hover,.jump a:hover,.jump a:focus-visible,.cs .cs-nav button:hover,.cs .cs-nav button:focus-visible,.cs .cs-list .body a:hover,.cs .cs-list .body a:focus-visible,form button[type=submit]:hover,form button[type=submit]:focus-visible{background:#F2A65A!important;border-color:#F2A65A!important;color:#111!important;outline:none!important}
+.go:hover::after,.go:focus-visible::after,.btn:hover::after,.btn:focus-visible::after,.cs-more:hover::after,.cs-more:focus-visible::after{color:#111!important}
