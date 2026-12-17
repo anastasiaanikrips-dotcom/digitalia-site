@@ -134,3 +134,6 @@ blockquote.cs-quote cite{display:block;font:500 11px/1.4 Montserrat,system-ui,sa
 .hw-go{font:600 12px/1 "Montserrat",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#111;text-decoration:none;border:1px solid #111;padding:14px 18px;min-height:44px;display:inline-flex;align-items:center;gap:14px;background:#fff}
 .hw-go::after{content:"\2192"}
 @media(max-width:800px){.hw li{grid-template-columns:56px minmax(0,1fr);gap:6px 14px}.hw li p{grid-column:2}.hw li i{font-size:36px}}
+/* how-it-works numbers: variant C (black numeral + lime dot), Dec 17 */
+.hw li i{color:#111!important;-webkit-text-stroke:0!important}
+.hw li i::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#C9E56A;box-shadow:0 0 0 1px #8FA83A;margin-left:5px;vertical-align:.55em}
